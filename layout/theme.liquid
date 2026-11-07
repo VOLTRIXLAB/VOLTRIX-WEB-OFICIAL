@@ -7,7 +7,7 @@
 
   <title>
     {%- if request.page_type == 'index' -%}
-      Voltrix — Suplemento 4 en 1: Hidratación, Energía, Foco y Recuperación
+      Voltrix — Todo lo que necesitas para rendir cada día
     {%- else -%}
       {{ page_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
@@ -17,7 +17,7 @@
   </title>
 
   {% if request.page_type == 'index' %}
-    <meta name="description" content="Voltrix combina creatina, electrolitos, cafeína con L-teanina y KSM-66® en una sola toma diaria. 1,67€/día — hidratación real, energía sin crash, foco sostenido y recuperación completa. Sin complicarte con cuatro botes distintos.">
+    <meta name="description" content="Voltrix: tu suplemento diario de rendimiento. Creatina, electrolitos, cafeína con L-teanina y KSM-66® en una sola toma. 1,67 €/día.">
   {% elsif page_description %}
     <meta name="description" content="{{ page_description | escape }}">
   {% else %}
