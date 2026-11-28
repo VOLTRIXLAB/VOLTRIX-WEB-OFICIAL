@@ -19,13 +19,19 @@
       <div class="vx-dolor__hora">3:00 PM</div>
       <div class="vx-dolor__titulo">El bajón inevitable de la tarde</div>
       <div class="vx-dolor__desc">Llegas a media tarde sin depósito, con otro café a medio camino y la lista a medias.</div>
-      <span class="vx-dolor__culpable">Culpable: una rutina que no se sostiene</span>
+      <span class="vx-dolor__culpable">Culpable: foco sin L-teanina</span>
     </div>
     <div class="vx-dolor__item vx-reveal" data-vx-delay="4">
       <div class="vx-dolor__hora">7:00 PM</div>
       <div class="vx-dolor__titulo">El gym que no rinde como antes</div>
       <div class="vx-dolor__desc">Semanas con los mismos pesos. No es la rutina ni las ganas: tu cuerpo rinde con lo que le das, y a media tarde ya no queda nada.</div>
-      <span class="vx-dolor__culpable">Culpable: un día sin gasolina</span>
+      <span class="vx-dolor__culpable">Culpable: entreno sin creatina</span>
+    </div>
+    <div class="vx-dolor__item vx-dolor__item--full vx-reveal" data-vx-delay="4">
+      <div class="vx-dolor__hora">10:00 PM</div>
+      <div class="vx-dolor__titulo">Cierras el portátil, pero la cabeza no</div>
+      <div class="vx-dolor__desc">Sigues dándole vueltas a lo de hoy y a lo de mañana. Llevas el día entero en tensión y a la noche todavía no has bajado el ritmo.</div>
+      <span class="vx-dolor__culpable">Culpable: estrés sin ashwagandha</span>
     </div>
   </div>
 </section>
@@ -38,7 +44,8 @@
   .vx-dolor__grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #1E1E38; border-radius: 20px; overflow: hidden; }
   .vx-dolor__item { padding: 30px 26px; background: rgba(255,255,255,.02); border-right: 1px solid #1E1E38; border-bottom: 1px solid #1E1E38; }
   .vx-dolor__item:nth-child(2n) { border-right: none; }
-  .vx-dolor__item:nth-child(3), .vx-dolor__item:nth-child(4) { border-bottom: none; }
+  .vx-dolor__item:last-child { border-bottom: none; }
+  .vx-dolor__item--full { grid-column: 1 / -1; border-right: none; }
   .vx-dolor__hora { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.12); margin-bottom: 10px; transition: color .8s ease .3s; }
   .vx-dolor__item.vx-reveal--in .vx-dolor__hora { color: var(--color-volt); }
   .vx-dolor__item { transition: background .3s ease, opacity .7s ease, transform .7s ease; }
