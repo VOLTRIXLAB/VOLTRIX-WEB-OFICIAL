@@ -1,0 +1,39 @@
+<section class="vx-cuesta section--dark page-width">
+  <div class="vx-cuesta__wrap">
+    <div class="vx-cuesta__costes" aria-hidden="true">
+      <div class="vx-cuesta__coste vx-reveal" data-vx-delay="1"><span>Lo que se va</span><strong>Foco</strong><em>en la reunión que importa</em></div>
+      <div class="vx-cuesta__coste vx-reveal" data-vx-delay="2"><span>Lo que se va</span><strong>Confianza</strong><em>en tu propia disciplina</em></div>
+      <div class="vx-cuesta__coste vx-reveal" data-vx-delay="3"><span>Lo que se va</span><strong>Paciencia</strong><em>con quien te espera en casa</em></div>
+    </div>
+    <div class="vx-cuesta__texto">
+      <p class="vx-eyebrow text-volt">Lo que te cuesta</p>
+      <h2 class="font-display vx-reveal">Cada bajón te cuesta<br><em>más que un entrenamiento.</em></h2>
+      <p class="vx-reveal" data-vx-delay="1">El bajón de las 3 no es solo cansancio. Te cuesta foco en la reunión que importa, confianza en tu propia disciplina y paciencia con quien te espera en casa. Y se repite cada día.</p>
+      <p class="vx-reveal" data-vx-delay="2">No es falta de disciplina. Es que tu día no tiene con qué sostenerse: un café que da picos, agua sin electrolitos, suplementos sueltos que acabas dejando, unos depósitos de creatina vacíos y un estrés que no sabes gestionar.</p>
+      <p class="vx-reveal" data-vx-delay="3">Voltrix junta cuatro complejos en una cucharada por la mañana, con las dosis escritas en la etiqueta. Un hábito en vez de cuatro botes, sin decidir qué tomar ni cuándo.</p>
+      <a href="#producto" class="btn btn--volt vx-cuesta__cta vx-reveal" data-vx-delay="4">Quiero mi primer bote →</a>
+    </div>
+  </div>
+</section>
+<style>
+  .vx-cuesta { padding: 88px 24px; }
+  .vx-cuesta__wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .vx-cuesta__costes { display: grid; gap: 14px; }
+  .vx-cuesta__coste { background: rgba(255,255,255,.02); border: 1px solid #1E1E38; border-radius: 18px; padding: 22px 26px; }
+  .vx-cuesta__coste span { display: block; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 6px; }
+  .vx-cuesta__coste strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; color: var(--color-volt); }
+  .vx-cuesta__coste em { display: block; font-style: normal; font-size: 14px; color: rgba(255,255,255,.6); margin-top: 4px; }
+  .vx-cuesta__texto h2 { font-size: clamp(28px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -.4px; margin-bottom: 20px; color: var(--color-white); }
+  .vx-cuesta__texto h2 em { font-style: italic; color: var(--color-volt); }
+  .vx-cuesta__texto p { font-size: 16px; line-height: 1.72; color: rgba(255,255,255,.72); margin-bottom: 16px; max-width: 540px; }
+  .vx-cuesta__texto p.vx-eyebrow { font-size: 10px; margin-bottom: 10px; color: var(--color-volt); }
+  .vx-cuesta__cta { margin-top: 12px; }
+  @media (max-width: 749px) {
+    .vx-cuesta { padding: 64px 24px; }
+    .vx-cuesta__wrap { grid-template-columns: 1fr; gap: 36px; }
+    .vx-cuesta__costes { order: 2; }
+  }
+</style>
+{% schema %}
+{ "name": "Cada bajón cuesta", "settings": [] }
+{% endschema %}

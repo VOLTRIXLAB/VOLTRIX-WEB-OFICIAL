@@ -38,12 +38,16 @@
       "settings": {
         "angle": "general"
       }
+    },
+    "cuesta": {
+      "type": "cuesta-bajon"
     }
   },
   "order": [
     "hero",
     "proof",
     "dolor",
+    "cuesta",
     "hvco",
     "guia",
     "autoridad",
