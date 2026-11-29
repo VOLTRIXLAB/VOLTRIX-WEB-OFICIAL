@@ -18,7 +18,7 @@
             <span class="vx-tag">Potasio 300mg</span>
             <span class="vx-tag">Mg bisglicinato</span>
           </div>
-          <div class="vx-metodo-item__stat"><strong><span data-vx-count="40">40</span>%</strong> más absorción del magnesio, frente al óxido común</div>
+          <div class="vx-metodo-item__stat"><strong><span data-vx-count="600" data-sep="1">600</span></strong> mg de sodio por toma, con potasio y magnesio</div>
         </div>
       </div>
 
@@ -35,7 +35,7 @@
             <span class="vx-tag">Cafeína 100mg</span>
             <span class="vx-tag">Ratio 2:1</span>
           </div>
-          <div class="vx-metodo-item__stat"><strong>2:1</strong> el ratio más estudiado para foco sostenido</div>
+          <div class="vx-metodo-item__stat"><strong><span data-vx-count="200" data-sep="1">200</span></strong> mg de L-teanina por 100 mg de cafeína (2:1)</div>
         </div>
       </div>
 
@@ -51,7 +51,7 @@
             <span class="vx-tag">Creapure® 3.000mg</span>
             <span class="vx-tag">Taurina 500mg</span>
           </div>
-          <div class="vx-metodo-item__stat"><strong><span data-vx-count="99.9" data-dec="1">99,9</span>%</strong> de pureza certificada, lote a lote</div>
+          <div class="vx-metodo-item__stat"><strong><span data-vx-count="3000" data-sep="1">3.000</span></strong> mg de creatina monohidrato por toma (3 g)</div>
         </div>
       </div>
 
@@ -65,7 +65,7 @@
           <div class="vx-metodo-item__tags">
             <span class="vx-tag">KSM-66® 300mg</span>
           </div>
-          <div class="vx-metodo-item__stat"><strong><span data-vx-count="27.9" data-dec="1">27,9</span>%</strong> de reducción de cortisol documentada en 8 semanas</div>
+          <div class="vx-metodo-item__stat"><strong><span data-vx-count="300" data-sep="1">300</span></strong> mg de KSM-66® por toma</div>
         </div>
       </div>
     </div>
@@ -173,7 +173,10 @@
   .vx-aut__item::before { transform: scaleX(0); transition: transform 1s ease .3s; }
   .vx-aut__item.vx-reveal--in::before { transform: scaleX(1); }
   @media (hover: hover) { .vx-aut__item { transition: opacity .7s ease, transform .35s ease, border-color .3s ease; } .vx-aut__item:hover { transform: translateY(-4px); border-color: rgba(200,241,53,.35); } }
-  @media (prefers-reduced-motion: reduce) { .vx-metodo-item__marker::after { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .vx-metodo-item__marker::after { animation: none; }
+    .vx-metodo-item, .vx-metodo-item.is-on .vx-tag, .vx-metodo-item.is-on .vx-metodo-item__marker svg path { animation: none !important; transition: none !important; }
+  }
   @media (max-width: 900px) {
     .vx-aut__grid {
       display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scrollbar-width: none;
@@ -184,10 +187,19 @@
     .vx-ing-section .vx-car-dots { display: flex; margin-bottom: 8px; }
   }
   @media (max-width: 600px) {
-    /* Volteo: una tarjeta cada vez que se da la vuelta como una carta (lo posiciona el JS) */
-    .vx-metodo-list.is-flip { position: relative; max-width: none; margin: 0; perspective: 1200px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-    .vx-metodo-list.is-flip .vx-metodo-item { display: block; position: absolute; top: 0; left: 0; right: 0; width: auto; margin: 0; padding: 22px 20px; background: #10102A; border: 1px solid #1E1E38; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; opacity: 1 !important; transition: none !important; cursor: grab; }
-    .vx-metodo-list:not(.is-flip) .vx-metodo-item { display: block; position: relative; margin: 0 0 12px; padding: 22px 20px; background: #10102A; border: 1px solid #1E1E38; border-radius: 18px; }
+    /* Carrusel con asomo: la siguiente tarjeta se ve por el borde; la activa se agranda (lo marca el JS con .is-on) */
+    .vx-metodo-list { display: flex; gap: 12px; max-width: none; position: relative; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; margin: 0 -24px; padding: 6px 24px 14px; scroll-padding-left: 24px; }
+    .vx-metodo-list::-webkit-scrollbar { display: none; }
+    .vx-metodo-item { display: block; flex: 0 0 84%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; margin: 0 !important; padding: 22px 20px; background: #10102A; border: 1px solid #1E1E38; border-radius: 18px; opacity: .5 !important; transform: scale(.95) !important; transition: opacity .4s ease, transform .4s ease, border-color .4s ease !important; }
+    .vx-metodo-item.is-on { opacity: 1 !important; transform: none !important; border-color: rgba(200,241,53,.28); }
+    .vx-metodo-item__marker svg path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .vx-metodo-item.is-on .vx-metodo-item__marker svg path { animation: vxDraw .9s ease .1s both; }
+    @keyframes vxDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .vx-metodo-item.is-on .vx-tag { animation: vxTagIn .45s cubic-bezier(.2,.8,.2,1) both; }
+    .vx-metodo-item.is-on .vx-tag:nth-child(1) { animation-delay: .3s; }
+    .vx-metodo-item.is-on .vx-tag:nth-child(2) { animation-delay: .4s; }
+    .vx-metodo-item.is-on .vx-tag:nth-child(3) { animation-delay: .5s; }
+    @keyframes vxTagIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     .vx-metodo-item__connector { display: none; }
     .vx-metodo-item__marker { width: 44px; height: 44px; margin-bottom: 14px; }
     .vx-metodo-item__title { font-size: 21px; }
@@ -202,86 +214,47 @@
 </style>
 <script>
 (function () {
-  /* Volteo: las tarjetas se dan la vuelta como cartas al deslizar (infinito). Solo móvil. */
-  function vxFlip(sel, dotsClass, maxW) {
-    var grid = document.querySelector(sel);
-    if (!grid || grid.getAttribute('data-vx-flip')) return;
-    grid.setAttribute('data-vx-flip', '1');
-    var items = Array.prototype.slice.call(grid.children), n = items.length;
+  /* Carrusel con asomo (móvil): scroll nativo con snap. Marca la tarjeta activa, mueve los puntos y lanza los contadores de dosis. */
+  function vxPeek(sel, dotsClass, maxW) {
+    var list = document.querySelector(sel);
+    if (!list || list.getAttribute('data-vx-peek')) return;
+    list.setAttribute('data-vx-peek', '1');
+    var items = Array.prototype.slice.call(list.children), n = items.length;
     var mq = window.matchMedia('(max-width: ' + maxW + 'px)');
-    var pos = 0, W = 0, raf = 0, on = false, drag = false, locked = false, sx = 0, sy = 0, spos = 0, lastX = 0, lastT = 0, vel = 0;
+    var cur = -1;
+    // el icono se "dibuja": normaliza el largo de cada trazo
+    items.forEach(function (it) {
+      Array.prototype.forEach.call(it.querySelectorAll('.vx-metodo-item__marker svg path'), function (p) { p.setAttribute('pathLength', '1'); });
+    });
     var dots = document.createElement('div');
     dots.className = 'vx-car-dots ' + dotsClass;
     items.forEach(function (it, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', 'Ir a ' + (i + 1));
-      b.addEventListener('click', function () { var d = i - pos; d = ((d + n / 2) % n + n) % n - n / 2; animTo(pos + d); });
+      b.type = 'button'; b.setAttribute('aria-label', 'Ir al complejo ' + (i + 1));
+      b.addEventListener('click', function () { list.scrollTo({ left: it.offsetLeft - 24, behavior: 'smooth' }); });
       dots.appendChild(b);
     });
-    grid.parentNode.insertBefore(dots, grid.nextSibling);
-
-    function wrap(d) { return ((d + n / 2) % n + n) % n - n / 2; }
-    function render() {
-      items.forEach(function (it, i) {
-        var d = wrap(i - pos), a = d * 180;
-        it.style.transform = 'rotateY(' + a.toFixed(1) + 'deg)';
-        var front = Math.abs(d) < 0.5;
-        it.style.zIndex = front ? 2 : 1;
-        it.style.pointerEvents = front ? '' : 'none';
-        it.style.boxShadow = '0 ' + (14 * Math.cos(d * Math.PI)).toFixed(0) + 'px 40px rgba(0,0,0,' + (0.35 * Math.max(0, Math.cos(d * Math.PI))).toFixed(2) + ')';
-      });
-      var idx = ((Math.round(pos) % n) + n) % n;
-      Array.prototype.forEach.call(dots.children, function (b, k) { b.classList.toggle('on', k === idx); });
-    }
-    function measure() {
-      var h = 0;
-      items.forEach(function (it) { it.style.height = 'auto'; });
-      items.forEach(function (it) { h = Math.max(h, it.offsetHeight); });
-      items.forEach(function (it) { it.style.height = h + 'px'; });
-      grid.style.height = (h + 8) + 'px';
-      W = grid.clientWidth; render();
-    }
-    function animTo(target) {
-      cancelAnimationFrame(raf);
-      var from = pos, t0 = null, dur = 520;
-      function step(t) {
-        if (!t0) t0 = t;
-        var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
-        pos = from + (target - from) * e; render();
-        if (k < 1) raf = requestAnimationFrame(step); else { pos = ((target % n) + n) % n; render(); }
+    list.parentNode.insertBefore(dots, list.nextSibling);
+    function upd() {
+      var i = 0;
+      if (mq.matches) {
+        var pitch = n > 1 ? items[1].offsetLeft - items[0].offsetLeft : 1;
+        i = Math.min(n - 1, Math.max(0, Math.round(list.scrollLeft / pitch)));
+        if (list.scrollLeft >= list.scrollWidth - list.clientWidth - 2) i = n - 1;
       }
-      raf = requestAnimationFrame(step);
+      if (i === cur) return;
+      cur = i;
+      items.forEach(function (it, k) { it.classList.toggle('is-on', k === i); });
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+      if (mq.matches && window.vxCount) {
+        Array.prototype.forEach.call(items[i].querySelectorAll('[data-vx-count]'), window.vxCount);
+      }
     }
-    function down(e) { if (!on) return; cancelAnimationFrame(raf); drag = true; locked = false; sx = lastX = e.clientX; sy = e.clientY; spos = pos; lastT = performance.now(); vel = 0; }
-    function move(e) {
-      if (!drag) return;
-      var mx = e.clientX - sx, my = e.clientY - sy;
-      if (!locked) { if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) { locked = true; try { grid.setPointerCapture(e.pointerId); } catch (_) {} } else return; }
-      var now = performance.now(); vel = (lastX - e.clientX) / (W * 0.9) / Math.max(1, now - lastT) * 1000; lastX = e.clientX; lastT = now;
-      pos = spos - mx / (W * 0.9); render();
-    }
-    function up() {
-      if (!drag) return; drag = false;
-      if (!locked) return;
-      animTo(Math.round(pos + Math.max(-0.9, Math.min(0.9, vel * 0.2))));
-    }
-    grid.addEventListener('pointerdown', down);
-    grid.addEventListener('pointermove', move);
-    grid.addEventListener('pointerup', up);
-    grid.addEventListener('pointercancel', up);
-    function enable() {
-      if (mq.matches === on) { if (on) measure(); return; }
-      on = mq.matches;
-      grid.classList.toggle('is-flip', on);
-      dots.style.display = on ? '' : 'none';
-      if (on) measure();
-      else { items.forEach(function (it) { it.style.cssText = ''; }); grid.style.height = ''; }
-    }
-    window.addEventListener('resize', enable);
-    window.addEventListener('load', function () { if (on) measure(); });
-    enable();
+    list.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', function () { cur = -1; upd(); });
+    upd();
   }
-  window.vxFlip = vxFlip;
+  window.vxPeek = vxPeek;
 })();
 </script>
 <script>
@@ -311,23 +284,38 @@
   window.vxCarousel = window.vxCarousel || carousel;
 })();
 
+/* Contador de dosis reales de la fórmula. Cada contador cuenta una sola vez. */
+window.vxCount = function (el) {
+  if (el.getAttribute('data-vx-done')) return;
+  el.setAttribute('data-vx-done', '1');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var end = parseFloat(el.getAttribute('data-vx-count')), dec = parseInt(el.getAttribute('data-dec') || '0', 10), sep = el.getAttribute('data-sep'), t0 = null;
+  function fmt(v) {
+    var t = v.toFixed(dec).replace('.', ',');
+    return sep ? t.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : t;
+  }
+  function step(t) {
+    if (!t0) t0 = t;
+    var k = Math.min((t - t0) / 1100, 1), v = end * (1 - Math.pow(1 - k, 3));
+    el.textContent = fmt(v);
+    if (k < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+};
+
 document.addEventListener('DOMContentLoaded', function () {
-  window.vxFlip('.vx-metodo-list', 'vx-car-dots--metodo', 600);
+  window.vxPeek('.vx-metodo-list', 'vx-car-dots--metodo', 600);
   window.vxCarousel('.vx-aut__grid', 'vx-car-dots--ing');
+  var mq = window.matchMedia('(max-width: 600px)');
   var els = document.querySelectorAll('[data-vx-count]');
-  if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!els.length || !('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
+      // en móvil, los contadores del carrusel los lanza la tarjeta activa
+      if (mq.matches && e.target.closest('.vx-metodo-list')) return;
       io.unobserve(e.target);
-      var el = e.target, end = parseFloat(el.getAttribute('data-vx-count')), dec = parseInt(el.getAttribute('data-dec') || '0', 10), t0 = null;
-      function step(t) {
-        if (!t0) t0 = t;
-        var k = Math.min((t - t0) / 1200, 1), v = end * (1 - Math.pow(1 - k, 3));
-        el.textContent = v.toFixed(dec).replace('.', ',');
-        if (k < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
+      window.vxCount(e.target);
     });
   }, { threshold: 0.6 });
   els.forEach(function (el) { io.observe(el); });
