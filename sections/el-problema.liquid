@@ -2,6 +2,8 @@
   <p class="vx-eyebrow text-volt">El problema</p>
   <h2 class="font-display vx-reveal">No es que tengas poca energía.<br><em>Es que nadie te lo está poniendo fácil.</em></h2>
   <p class="vx-dolor__sub vx-reveal" data-vx-delay="1"></p>
+  <div class="vx-dolor__stage">
+  <div class="vx-dolor__pin">
   <div class="vx-curva vx-reveal" data-vx-delay="1" aria-hidden="true">
     <div class="vx-curva__top">
       <div class="vx-curva__clock"><span class="vx-curva__v">9:00 AM</span></div>
@@ -40,6 +42,8 @@
       <div class="vx-dolor__desc">Sigues dándole vueltas a lo de hoy y a lo de mañana. Llevas el día entero en tensión y a la noche todavía no has bajado el ritmo.</div>
       <span class="vx-dolor__culpable">Culpable: estrés sin ashwagandha</span>
     </div>
+  </div>
+  </div>
   </div>
 </section>
 <style>
@@ -83,25 +87,46 @@
 
   .vx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+  @keyframes vxRollInUp { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes vxRollInDown { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes vxRollOutUp { from { transform: none; opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
+  @keyframes vxRollOutDown { from { transform: none; opacity: 1; } to { transform: translateY(100%); opacity: 0; } }
+  @keyframes vxStamp { 0% { opacity: 0; transform: scale(1.7) rotate(-5deg); } 60% { opacity: 1; transform: scale(.94) rotate(1deg); } 100% { opacity: 1; transform: none; } }
+  @keyframes vxCurvaPulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+
   @media (max-width: 700px) {
     .vx-dolor { padding: 64px 24px; }
     .vx-curva__cap { display: none; }
     .vx-curva__top { margin-bottom: 0; }
-    /* Una tarjeta cada vez, a mano: swipe, toque en los bordes o toque en la curva */
-    .vx-dolor__grid.is-stories { display: block; border: 0; border-radius: 0; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-    .vx-stories__track { display: flex; transition: transform .45s cubic-bezier(.2,.8,.2,1); will-change: transform; }
-    .vx-stories__track.is-drag { transition: none; }
-    .vx-dolor__grid.is-stories .vx-dolor__item { flex: 0 0 100%; min-width: 0; box-sizing: border-box; background: #10102A; border: 1px solid #1E1E38 !important; border-radius: 18px; padding: 30px 24px 28px; transform: none !important; opacity: .35 !important; transition: opacity .45s ease; }
+    /* Se desliza hacia abajo: la curva y la tarjeta se quedan fijas mientras haces scroll y cada tramo cambia de tarjeta (lo calcula el JS) */
+    .vx-dolor__pin { position: sticky; top: 14px; }
+    .vx-dolor__grid.is-stories { display: block; border: 0; border-radius: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
+    .vx-stories__track { display: flex; flex-direction: column; height: 100%; will-change: transform; }
+    .vx-dolor__grid.is-stories .vx-dolor__item { flex: 0 0 100%; min-height: 0; box-sizing: border-box; overflow: hidden; background: #10102A; border: 1px solid #1E1E38 !important; border-radius: 18px; padding: 30px 24px 28px; transform: none !important; opacity: .25 !important; }
     .vx-dolor__grid.is-stories .vx-dolor__item.is-active { opacity: 1 !important; }
     .vx-dolor__grid.is-stories .vx-dolor__hora { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
     .vx-dolor__grid.is-stories .vx-dolor__titulo { font-size: 20px; }
     .vx-dolor__grid.is-stories .vx-dolor__desc { font-size: 14px; }
   }
+  /* Esta sección SÍ se anima en móvil (el resto de la web es estático): se pisa la regla global con !important */
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .vx-dolor .vx-stories__track { transition: transform .7s cubic-bezier(.2,.8,.2,1) !important; }
+    .vx-dolor .vx-dolor__grid.is-stories .vx-dolor__item { transition: opacity .5s ease !important; }
+    .vx-dolor .vx-curva__mk { transition: stroke .3s ease !important; }
+    .vx-dolor .vx-curva__lb { transition: fill .3s ease !important; }
+    .vx-dolor .vx-curva__v.is-in-up { animation: vxRollInUp .45s cubic-bezier(.2,.8,.2,1) both !important; }
+    .vx-dolor .vx-curva__v.is-in-down { animation: vxRollInDown .45s cubic-bezier(.2,.8,.2,1) both !important; }
+    .vx-dolor .vx-curva__v.is-out-up { position: absolute; left: 0; top: 0; animation: vxRollOutUp .45s cubic-bezier(.2,.8,.2,1) both !important; }
+    .vx-dolor .vx-curva__v.is-out-down { position: absolute; left: 0; top: 0; animation: vxRollOutDown .45s cubic-bezier(.2,.8,.2,1) both !important; }
+    .vx-dolor .vx-dolor__grid.is-stories .vx-dolor__item.is-active .vx-dolor__culpable { animation: vxStamp .5s cubic-bezier(.2,.8,.2,1) .45s both !important; }
+    .vx-dolor .vx-curva__pulse { display: block; fill: none; stroke: var(--color-volt); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: vxCurvaPulse 2s ease-out infinite !important; }
+  }
 </style>
 <script>
 (function () {
   /* El día de Sergio, hora a hora. Curva de energía con punto que recorre el día + tarjetas.
-     <=700px: una tarjeta cada vez, manual (swipe, toque o curva). >700px: rejilla y la curva sigue al ratón. */
+     <=700px: la sección se queda fija y, al hacer scroll hacia abajo, cambia de tarjeta con animación y el punto recorre la curva.
+     >700px: rejilla y curva estáticas. */
   var NS = 'http://www.w3.org/2000/svg';
   var ENERGY = [85, 60, 30, 12, 45]; // forma ilustrativa, no son datos medidos
   function el(name, attrs, parent) {
@@ -114,12 +139,13 @@
 
   function init() {
     var grid = document.querySelector('.vx-dolor__grid');
+    var stage = document.querySelector('.vx-dolor__stage'), pin = document.querySelector('.vx-dolor__pin');
     var wrap = document.querySelector('.vx-curva');
-    if (!grid || !wrap || grid.getAttribute('data-vx-init')) return;
+    if (!grid || !wrap || !stage || !pin || grid.getAttribute('data-vx-init')) return;
     grid.setAttribute('data-vx-init', '1');
     var items = Array.prototype.slice.call(grid.children), n = items.length;
     var mq = window.matchMedia('(max-width: 700px)');
-    var reduce = true; // página 100% estática: el punto salta, no se desplaza
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var holder = wrap.querySelector('.vx-curva__svg');
     var clock = wrap.querySelector('.vx-curva__clock');
     var hours = items.map(function (it) { return (it.querySelector('.vx-dolor__hora') || {}).textContent || ''; });
@@ -164,7 +190,7 @@
         t.textContent = (hours[k] || '').replace(':00', '');
         lbs.push(t);
         var hit = el('circle', { cx: p.x, cy: p.y, r: 22, 'class': 'vx-curva__hit' }, svg);
-        hit.addEventListener('click', function () { if (mq.matches) go(k); });
+        hit.addEventListener('click', function () { if (mq.matches) scrollToStep(k); });
       });
       pulse = el('circle', { r: 5, 'class': 'vx-curva__pulse' }, svg);
       dot = el('circle', { r: 6, 'class': 'vx-curva__dot' }, svg);
@@ -210,70 +236,74 @@
         if (t < 1) raf = requestAnimationFrame(step);
       })(t0);
     }
-    function stopSeq() { clearTimeout(seqTimer); seqTimer = 0; }
 
     /* ---------- tarjetas ---------- */
     var track = document.createElement('div'); track.className = 'vx-stories__track';
-    var idx = 0, on = false, drag = false, locked = false, sx = 0, sy = 0, dx = 0, lastX = 0, lastT = 0, vel = 0, GW = 0;
+    var idx = 0, on = false, ticking = false;
 
     function paintCards() { items.forEach(function (it, k) { it.classList.toggle('is-active', k === idx); }); }
-    function go(i, instant) {
+    function go(i) {
       idx = Math.max(0, Math.min(n - 1, i));
-      track.classList.toggle('is-drag', !!instant);
-      track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+      track.style.transform = 'translateY(' + (-idx * 100) + '%)';
       paintCards();
       setActive(idx);
     }
-    function down(e) { if (!on) return; drag = true; locked = false; sx = lastX = e.clientX; sy = e.clientY; dx = 0; vel = 0; lastT = performance.now(); GW = grid.clientWidth; }
-    function move(e) {
-      if (!drag) return;
-      var mx = e.clientX - sx, my = e.clientY - sy;
-      if (!locked) { if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) { locked = true; track.classList.add('is-drag'); try { grid.setPointerCapture(e.pointerId); } catch (_) {} } else return; }
-      dx = mx;
-      var now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
-      track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
+    /* altura = la de la tarjeta más alta; el tramo de scroll = lo que mide el bloque fijo + un paso por tarjeta */
+    function step() { return Math.max(240, Math.round(window.innerHeight * 0.5)); }
+    function layout() {
+      if (!on) { grid.style.height = ''; stage.style.height = ''; return; }
+      var h = 0;
+      grid.style.height = 'auto'; track.style.height = 'auto';
+      items.forEach(function (it) { it.style.flex = '0 0 auto'; });
+      items.forEach(function (it) { h = Math.max(h, it.offsetHeight); });
+      items.forEach(function (it) { it.style.flex = ''; });
+      track.style.height = ''; grid.style.height = h + 'px';
+      stage.style.height = (pin.offsetHeight + (n - 1) * step()) + 'px';
+      onScroll();
     }
-    function up(e) {
-      if (!drag) return; drag = false;
-      track.classList.remove('is-drag');
-      if (locked) {
-        if (dx < -GW * 0.2 || vel < -0.5) go(idx + 1); else if (dx > GW * 0.2 || vel > 0.5) go(idx - 1); else go(idx);
-      } else if (e && e.type === 'pointerup') {
-        var r = grid.getBoundingClientRect();
-        if (e.clientX - r.left < r.width * 0.3) go(idx - 1); else go(idx + 1);
-      }
+    function progress() {
+      var top = parseFloat(getComputedStyle(pin).top) || 0;
+      var range = stage.offsetHeight - pin.offsetHeight;
+      var p = range > 0 ? (top - stage.getBoundingClientRect().top) / range : 0;
+      return { p: Math.max(0, Math.min(1, p)), range: range, top: top };
     }
-    grid.addEventListener('pointerdown', down);
-    grid.addEventListener('pointermove', move);
-    grid.addEventListener('pointerup', up);
-    grid.addEventListener('pointercancel', up);
-    grid.addEventListener('keydown', function (e) {
-      if (!on) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
-    });
+    function onScroll() {
+      if (!on || ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var i = Math.min(n - 1, Math.floor(progress().p * n));
+        if (i !== idx) go(i);
+      });
+    }
+    function scrollToStep(k) {
+      var g = progress();
+      var y = window.scrollY + stage.getBoundingClientRect().top - g.top + ((k + 0.5) / n) * g.range;
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     function enable() {
       if (mq.matches === on) return;
       on = mq.matches;
       if (on) {
-        stopSeq();
         items.forEach(function (it) { track.appendChild(it); });
         grid.appendChild(track);
         grid.classList.add('is-stories');
-        grid.setAttribute('tabindex', '0');
-        go(0, true);
+        idx = -1; go(0);
+        layout();
       } else {
         grid.classList.remove('is-stories');
-        grid.removeAttribute('tabindex');
         items.forEach(function (it) { it.classList.remove('is-active'); grid.appendChild(it); });
         if (track.parentNode) track.parentNode.removeChild(track);
+        track.style.transform = '';
+        layout();
       }
     }
     build();
     var lastW = holder.clientWidth;
     window.addEventListener('resize', function () {
       enable();
+      layout();
       if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; build(); place(lens[cur] || 0); }
       syncStatic();
     });
@@ -283,6 +313,8 @@
       if (!on) { cur = n - 1; current = n - 1; paintMarks(); place(lens[n - 1]); }
     }
     syncStatic();
+    window.addEventListener('load', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   }
   document.addEventListener('DOMContentLoaded', init);
 })();
