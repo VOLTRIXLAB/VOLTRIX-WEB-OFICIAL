@@ -55,8 +55,7 @@
   .vx-dolor__item--full { grid-column: 1 / -1; border-right: none; }
   .vx-dolor__hora { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.12); margin-bottom: 10px; transition: color .8s ease .3s; }
   .vx-dolor__item.vx-reveal--in .vx-dolor__hora { color: var(--color-volt); }
-  .vx-dolor__item { transition: background .3s ease, opacity .7s ease, transform .7s ease; }
-  @media (hover: hover) { .vx-dolor__item:hover { background: rgba(200,241,53,.04); } }
+    @media (hover: hover) { .vx-dolor__item:hover { background: rgba(200,241,53,.04); } }
   .vx-dolor__titulo { font-size: 16px; font-weight: 800; color: var(--color-white); margin-bottom: 7px; line-height: 1.3; }
   .vx-dolor__desc { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.65; margin-bottom: 10px; }
   .vx-dolor__culpable { display: inline-block; font-size: 11px; font-weight: 700; color: var(--color-volt); background: rgba(200,241,53,.08); border: 1px solid rgba(200,241,53,.18); border-radius: 6px; padding: 3px 10px; }
@@ -66,14 +65,6 @@
   .vx-curva__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
   .vx-curva__clock { position: relative; height: 1.15em; min-width: 5.2em; overflow: hidden; font-family: var(--font-display); font-size: clamp(30px, 4vw, 44px); line-height: 1.15; color: var(--color-volt); letter-spacing: -.5px; }
   .vx-curva__v { display: block; white-space: nowrap; }
-  .vx-curva__v.is-in-up { animation: vxRollInUp .45s cubic-bezier(.2,.8,.2,1) both; }
-  .vx-curva__v.is-in-down { animation: vxRollInDown .45s cubic-bezier(.2,.8,.2,1) both; }
-  .vx-curva__v.is-out-up { position: absolute; left: 0; top: 0; animation: vxRollOutUp .45s cubic-bezier(.2,.8,.2,1) both; }
-  .vx-curva__v.is-out-down { position: absolute; left: 0; top: 0; animation: vxRollOutDown .45s cubic-bezier(.2,.8,.2,1) both; }
-  @keyframes vxRollInUp { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes vxRollInDown { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes vxRollOutUp { from { transform: none; opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
-  @keyframes vxRollOutDown { from { transform: none; opacity: 1; } to { transform: translateY(100%); opacity: 0; } }
   .vx-curva__cap { font-size: 12px; color: rgba(255,255,255,.45); text-align: right; margin: 0 0 6px; }
   .vx-curva__cap em { font-style: normal; color: rgba(255,255,255,.3); }
   .vx-curva__svg svg { display: block; width: 100%; overflow: visible; }
@@ -86,13 +77,9 @@
   .vx-curva__lb.is-on { fill: var(--color-volt); }
   .vx-curva__hit { fill: transparent; cursor: pointer; }
   .vx-curva__dot { fill: var(--color-volt); filter: drop-shadow(0 0 6px rgba(200,241,53,.7)); }
-  .vx-curva__pulse { fill: none; stroke: var(--color-volt); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: vxCurvaPulse 2s ease-out infinite; }
-  @keyframes vxCurvaPulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
-
-  /* Sello del culpable */
-  @keyframes vxStamp { 0% { opacity: 0; transform: scale(1.7) rotate(-5deg); } 60% { opacity: 1; transform: scale(.94) rotate(1deg); } 100% { opacity: 1; transform: none; } }
-  .vx-dolor__grid:not(.is-stories) .vx-dolor__item.vx-reveal--in .vx-dolor__culpable,
-  .vx-dolor__grid.is-stories .vx-dolor__item.is-active .vx-dolor__culpable { animation: vxStamp .5s cubic-bezier(.2,.8,.2,1) .35s both; }
+  .vx-curva__pulse { display: none; }
+  /* Escritorio: curva completa y estática (sin punto ni reloj) */
+  .vx-curva.is-static .vx-curva__dot, .vx-curva.is-static .vx-curva__clock { display: none; }
 
   .vx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -109,11 +96,6 @@
     .vx-dolor__grid.is-stories .vx-dolor__hora { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
     .vx-dolor__grid.is-stories .vx-dolor__titulo { font-size: 20px; }
     .vx-dolor__grid.is-stories .vx-dolor__desc { font-size: 14px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .vx-curva__pulse { animation: none; opacity: 0; }
-    .vx-curva__v[class*="is-"] { animation: none; }
-    .vx-dolor__grid .vx-dolor__item .vx-dolor__culpable { animation: none !important; }
   }
 </style>
 <script>
@@ -137,7 +119,7 @@
     grid.setAttribute('data-vx-init', '1');
     var items = Array.prototype.slice.call(grid.children), n = items.length;
     var mq = window.matchMedia('(max-width: 700px)');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = true; // página 100% estática: el punto salta, no se desplaza
     var holder = wrap.querySelector('.vx-curva__svg');
     var clock = wrap.querySelector('.vx-curva__clock');
     var hours = items.map(function (it) { return (it.querySelector('.vx-dolor__hora') || {}).textContent || ''; });
@@ -182,7 +164,7 @@
         t.textContent = (hours[k] || '').replace(':00', '');
         lbs.push(t);
         var hit = el('circle', { cx: p.x, cy: p.y, r: 22, 'class': 'vx-curva__hit' }, svg);
-        hit.addEventListener('click', function () { if (mq.matches) go(k); else { stopSeq(); setActive(k); } });
+        hit.addEventListener('click', function () { if (mq.matches) go(k); });
       });
       pulse = el('circle', { r: 5, 'class': 'vx-curva__pulse' }, svg);
       dot = el('circle', { r: 6, 'class': 'vx-curva__dot' }, svg);
@@ -271,23 +253,6 @@
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
     });
 
-    /* escritorio: la curva sigue al ratón / foco; al entrar en pantalla recorre el día una vez */
-    items.forEach(function (it, k) {
-      it.addEventListener('mouseenter', function () { if (!on) { stopSeq(); setActive(k); } });
-      it.addEventListener('focusin', function () { if (!on) { stopSeq(); setActive(k); } });
-    });
-    var played = false;
-    function playDay() {
-      if (played || on || reduce) return; played = true;
-      var k = 0;
-      (function next() { setActive(k); k++; if (k < n && !on) seqTimer = setTimeout(next, 1100); })();
-    }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es, ob) {
-        if (es[0].isIntersecting) { ob.disconnect(); playDay(); }
-      }, { threshold: 0.6 }).observe(holder);
-    }
-
     function enable() {
       if (mq.matches === on) return;
       on = mq.matches;
@@ -310,9 +275,14 @@
     window.addEventListener('resize', function () {
       enable();
       if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; build(); place(lens[cur] || 0); }
+      syncStatic();
     });
     enable();
-    if (!on) { setActive(0); place(lens[0]); }
+    function syncStatic() {
+      wrap.classList.toggle('is-static', !on);
+      if (!on) { cur = n - 1; current = n - 1; paintMarks(); place(lens[n - 1]); }
+    }
+    syncStatic();
   }
   document.addEventListener('DOMContentLoaded', init);
 })();

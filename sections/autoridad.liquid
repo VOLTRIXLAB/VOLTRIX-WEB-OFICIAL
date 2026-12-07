@@ -170,10 +170,7 @@
   .vx-metodo-item__marker { position: relative; }
   .vx-metodo-item__marker::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 28px rgba(200,241,53,.34); opacity: .35; pointer-events: none; animation: vxPulse 3.2s ease-in-out infinite; will-change: opacity; }
   @keyframes vxPulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
-  .vx-aut__item::before { transform: scaleX(0); transition: transform 1s ease .3s; }
-  .vx-aut__item.vx-reveal--in::before { transform: scaleX(1); }
-  @media (hover: hover) { .vx-aut__item { transition: opacity .7s ease, transform .35s ease, border-color .3s ease; } .vx-aut__item:hover { transform: translateY(-4px); border-color: rgba(200,241,53,.35); } }
-  @media (prefers-reduced-motion: reduce) {
+      @media (prefers-reduced-motion: reduce) {
     .vx-metodo-item__marker::after { animation: none; }
     .vx-metodo-item, .vx-metodo-item.is-on .vx-tag, .vx-metodo-item.is-on .vx-metodo-item__marker svg path { animation: none !important; transition: none !important; }
   }
@@ -190,7 +187,7 @@
     /* Carrusel con asomo: la siguiente tarjeta se ve por el borde; la activa se agranda (lo marca el JS con .is-on) */
     .vx-metodo-list { display: flex; gap: 12px; max-width: none; position: relative; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; margin: 0 -24px; padding: 6px 24px 14px; scroll-padding-left: 24px; }
     .vx-metodo-list::-webkit-scrollbar { display: none; }
-    .vx-metodo-item { display: block; flex: 0 0 84%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; margin: 0 !important; padding: 22px 20px; background: #10102A; border: 1px solid #1E1E38; border-radius: 18px; opacity: .5 !important; transform: scale(.95) !important; transition: opacity .4s ease, transform .4s ease, border-color .4s ease !important; }
+    .vx-metodo-item { display: block; flex: 0 0 84%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; margin: 0 !important; padding: 22px 20px; background: #10102A; border: 1px solid #1E1E38; border-radius: 18px; opacity: .5 !important; transform: none !important; }
     .vx-metodo-item.is-on { opacity: 1 !important; transform: none !important; border-color: rgba(200,241,53,.28); }
     .vx-metodo-item__marker svg path { stroke-dasharray: 1; stroke-dashoffset: 0; }
     .vx-metodo-item.is-on .vx-metodo-item__marker svg path { animation: vxDraw .9s ease .1s both; }
@@ -231,7 +228,7 @@
     items.forEach(function (it, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label', 'Ir al complejo ' + (i + 1));
-      b.addEventListener('click', function () { list.scrollTo({ left: it.offsetLeft - 24, behavior: 'smooth' }); });
+      b.addEventListener('click', function () { list.scrollTo({ left: it.offsetLeft - 24, behavior: 'auto' }); });
       dots.appendChild(b);
     });
     list.parentNode.insertBefore(dots, list.nextSibling);
@@ -269,7 +266,7 @@
     slides.forEach(function (s, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label', 'Ir a ' + (i + 1));
-      b.addEventListener('click', function () { track.scrollTo({ left: s.offsetLeft - track.offsetLeft - 0, behavior: 'smooth' }); });
+      b.addEventListener('click', function () { track.scrollTo({ left: s.offsetLeft - track.offsetLeft - 0, behavior: 'auto' }); });
       dots.appendChild(b);
     });
     track.parentNode.insertBefore(dots, track.nextSibling);
@@ -284,41 +281,12 @@
   window.vxCarousel = window.vxCarousel || carousel;
 })();
 
-/* Contador de dosis reales de la fórmula. Cada contador cuenta una sola vez. */
-window.vxCount = function (el) {
-  if (el.getAttribute('data-vx-done')) return;
-  el.setAttribute('data-vx-done', '1');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var end = parseFloat(el.getAttribute('data-vx-count')), dec = parseInt(el.getAttribute('data-dec') || '0', 10), sep = el.getAttribute('data-sep'), t0 = null;
-  function fmt(v) {
-    var t = v.toFixed(dec).replace('.', ',');
-    return sep ? t.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : t;
-  }
-  function step(t) {
-    if (!t0) t0 = t;
-    var k = Math.min((t - t0) / 1100, 1), v = end * (1 - Math.pow(1 - k, 3));
-    el.textContent = fmt(v);
-    if (k < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-};
+/* Página estática: las dosis se muestran directamente, sin contador animado. */
+window.vxCount = function () {};
 
 document.addEventListener('DOMContentLoaded', function () {
   window.vxPeek('.vx-metodo-list', 'vx-car-dots--metodo', 600);
   window.vxCarousel('.vx-aut__grid', 'vx-car-dots--ing');
-  var mq = window.matchMedia('(max-width: 600px)');
-  var els = document.querySelectorAll('[data-vx-count]');
-  if (!els.length || !('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      // en móvil, los contadores del carrusel los lanza la tarjeta activa
-      if (mq.matches && e.target.closest('.vx-metodo-list')) return;
-      io.unobserve(e.target);
-      window.vxCount(e.target);
-    });
-  }, { threshold: 0.6 });
-  els.forEach(function (el) { io.observe(el); });
 });
 </script>
 {% schema %}
