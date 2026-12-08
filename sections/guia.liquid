@@ -1,8 +1,13 @@
 <section class="vx-guia section--dark page-width" id="guia">
-  <div class="vx-guia__layout">
+  <div class="vx-guia__layout" data-tab="tl">
     <div class="vx-guia__timeline-col">
       <p class="vx-eyebrow text-volt">Cómo tomarlo</p>
       <p class="vx-guia__instrucciones">Disuelve 1 cucharada (8,5g) en 200–250ml de agua fría. Agita bien. Tómalo cada mañana, antes o durante el desayuno.</p>
+      <div class="vx-gtabs" role="tablist" aria-label="Cómo tomarlo e ingredientes">
+        <span class="vx-gtabs__pill" aria-hidden="true"></span>
+        <button type="button" role="tab" class="is-on" aria-selected="true" data-tab="tl">Qué notarás</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="formula">Ingredientes</button>
+      </div>
       <div class="vx-tl">
         <div class="vx-tl__item">
           <div class="vx-tl__check">✓</div>
@@ -82,11 +87,55 @@
   .vx-tabla td { padding: 14px 16px; font-size: 13px; color: rgba(255,255,255,.7); border-bottom: 1px solid #1E1E38; font-weight: 600; }
   .vx-tabla tr:last-child td { border-bottom: none; }
   .vx-tabla__val { color: var(--color-volt); font-weight: 800; }
+  .vx-gtabs { display: none; }
   @media (max-width: 800px) {
-    .vx-guia__layout { grid-template-columns: 1fr; }
+    .vx-guia { padding: 56px 24px; }
+    .vx-guia__layout { grid-template-columns: 1fr; gap: 0; }
+    .vx-guia__instrucciones { margin: 8px 0 20px; font-size: 14px; }
+    /* Dos pestañas en vez de dos bloques largos uno detrás de otro */
+    .vx-gtabs { display: grid; grid-template-columns: 1fr 1fr; position: relative; padding: 4px; margin-bottom: 22px; border: 1px solid #1E1E38; border-radius: 12px; background: rgba(255,255,255,.03); }
+    .vx-gtabs button { position: relative; z-index: 1; background: none; border: 0; padding: 11px 0; font: 800 13px Inter, system-ui, sans-serif; color: rgba(255,255,255,.55); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .vx-gtabs button.is-on { color: var(--color-ink); }
+    .vx-gtabs__pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 9px; background: var(--color-volt); }
+    .vx-guia__layout[data-tab="formula"] .vx-gtabs__pill { transform: translateX(100%); }
+    .vx-guia__layout[data-tab="tl"] .vx-guia__tabla-col { display: none; }
+    .vx-guia__layout[data-tab="formula"] .vx-tl { display: none; }
+    .vx-tl__item { padding-bottom: 20px; }
+    .vx-tl__item:last-child { padding-bottom: 0; }
+    .vx-tl__desc { font-size: 12.5px; }
+    .vx-tabla th:nth-child(3), .vx-tabla td:nth-child(3) { display: none; }
+    .vx-tabla th, .vx-tabla td { padding: 11px 14px; }
     .vx-tabla { font-size: 12px; }
   }
+  /* Animación de las pestañas (el resto de la web es estático): se pisa la regla global */
+  @keyframes vxPanelIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .vx-guia .vx-gtabs__pill { transition: transform .45s cubic-bezier(.2,.8,.2,1) !important; }
+    .vx-guia .vx-gtabs button { transition: color .3s ease !important; }
+    .vx-guia .vx-guia__tabla-col { animation: vxPanelIn .5s cubic-bezier(.2,.8,.2,1) both !important; }
+    .vx-guia .vx-tl__item { animation: vxPanelIn .5s cubic-bezier(.2,.8,.2,1) both !important; }
+    .vx-guia .vx-tl__item:nth-child(2) { animation-delay: .07s !important; }
+    .vx-guia .vx-tl__item:nth-child(3) { animation-delay: .14s !important; }
+    .vx-guia .vx-tl__item:nth-child(4) { animation-delay: .21s !important; }
+  }
 </style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var layout = document.querySelector('.vx-guia__layout');
+  if (!layout) return;
+  var btns = layout.querySelectorAll('.vx-gtabs button');
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener('click', function () {
+      layout.setAttribute('data-tab', b.getAttribute('data-tab'));
+      Array.prototype.forEach.call(btns, function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    });
+  });
+});
+</script>
 {% schema %}
 { "name": "Cómo tomarlo", "settings": [] }
 {% endschema %}
