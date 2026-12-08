@@ -24,9 +24,6 @@
     "testimonials": {
       "type": "testimonials"
     },
-    "comparativa": {
-      "type": "comparativa"
-    },
     "pricing": {
       "type": "pricing"
     },
@@ -53,7 +50,6 @@
     "autoridad",
     "why",
     "testimonials",
-    "comparativa",
     "pricing",
     "faq",
     "cierre"
