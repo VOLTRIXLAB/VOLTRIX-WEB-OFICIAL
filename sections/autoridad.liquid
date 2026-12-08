@@ -174,6 +174,26 @@
     .vx-metodo-item__marker::after { animation: none; }
     .vx-metodo-item, .vx-metodo-item.is-on .vx-tag, .vx-metodo-item.is-on .vx-metodo-item__marker svg path { animation: none !important; transition: none !important; }
   }
+  /* ── Carruseles móviles: efecto continuo ligado al scroll (--d = distancia a la tarjeta activa, --a = cuánto está activa) ── */
+  .vx-aut .vx-metodo-item, .vx-aut .vx-aut__item { --d: 0; --a: 1; }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .vx-aut .vx-aut__item { transform-origin: 0% 55%; will-change: transform, opacity; transform: translate3d(calc(var(--d) * -8px), 0, 0) scale(calc(.9 + .1 * var(--a))) !important; opacity: calc(.38 + .62 * var(--a)) !important; border-color: rgba(200,241,53, calc(.1 + .3 * var(--a))) !important; box-shadow: 0 22px 44px -24px rgba(200,241,53, calc(.45 * var(--a))); }
+    .vx-aut .vx-aut__brand { transform: translate3d(calc(var(--d) * -16px), 0, 0); }
+    .vx-aut .vx-aut__desc { transform: translate3d(calc(var(--d) * -8px), 0, 0); }
+    .vx-aut .vx-car-dots button::after { transition: transform .4s cubic-bezier(.2,.8,.2,1), background .3s ease !important; }
+  }
+  @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+    .vx-aut .vx-metodo-item { transform-origin: 0% 55%; will-change: transform, opacity; transform: translate3d(calc(var(--d) * -8px), 0, 0) scale(calc(.9 + .1 * var(--a))) !important; opacity: calc(.38 + .62 * var(--a)) !important; border-color: rgba(200,241,53, calc(.1 + .3 * var(--a))) !important; box-shadow: 0 22px 44px -24px rgba(200,241,53, calc(.45 * var(--a))); }
+    .vx-aut .vx-metodo-item__marker { transform: translate3d(calc(var(--d) * -26px), 0, 0); }
+    .vx-aut .vx-metodo-item__title { transform: translate3d(calc(var(--d) * -16px), 0, 0); }
+    .vx-aut .vx-metodo-item__body p { transform: translate3d(calc(var(--d) * -8px), 0, 0); }
+    /* Al activarse una tarjeta de complejo: el icono se dibuja y las pastillas entran escalonadas */
+    .vx-aut .vx-metodo-item.is-on .vx-metodo-item__marker svg path { animation: vxDraw .9s ease .1s both !important; }
+    .vx-aut .vx-metodo-item.is-on .vx-tag { animation: vxTagIn .5s cubic-bezier(.2,.8,.2,1) both !important; }
+    .vx-aut .vx-metodo-item.is-on .vx-tag:nth-child(1) { animation-delay: .25s !important; }
+    .vx-aut .vx-metodo-item.is-on .vx-tag:nth-child(2) { animation-delay: .35s !important; }
+    .vx-aut .vx-metodo-item.is-on .vx-tag:nth-child(3) { animation-delay: .45s !important; }
+  }
   @media (max-width: 900px) {
     .vx-aut__grid {
       display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scrollbar-width: none;
@@ -187,8 +207,7 @@
     /* Carrusel con asomo: la siguiente tarjeta se ve por el borde; la activa se agranda (lo marca el JS con .is-on) */
     .vx-metodo-list { display: flex; gap: 12px; max-width: none; position: relative; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; margin: 0 -24px; padding: 6px 24px 14px; scroll-padding-left: 24px; }
     .vx-metodo-list::-webkit-scrollbar { display: none; }
-    .vx-metodo-item { display: block; flex: 0 0 84%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; margin: 0 !important; padding: 22px 20px; background: #10102A; border: 1px solid #1E1E38; border-radius: 18px; opacity: .5 !important; transform: none !important; }
-    .vx-metodo-item.is-on { opacity: 1 !important; transform: none !important; border-color: rgba(200,241,53,.28); }
+    .vx-metodo-item { display: block; flex: 0 0 84%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; margin: 0 !important; padding: 22px 20px; background: #10102A; border: 1px solid #1E1E38; border-radius: 18px; }
     .vx-metodo-item__marker svg path { stroke-dasharray: 1; stroke-dashoffset: 0; }
     .vx-metodo-item.is-on .vx-metodo-item__marker svg path { animation: vxDraw .9s ease .1s both; }
     @keyframes vxDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -284,7 +303,39 @@
 /* Página estática: las dosis se muestran directamente, sin contador animado. */
 window.vxCount = function () {};
 
+
+/* Efecto continuo de los carruseles (móvil): cada tarjeta recibe --d (posición relativa a la activa) y --a (0..1). */
+window.vxFx = function (sel, maxW) {
+  var list = document.querySelector(sel);
+  if (!list || list.getAttribute('data-vx-fx')) return;
+  list.setAttribute('data-vx-fx', '1');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mq = window.matchMedia('(max-width: ' + maxW + 'px)');
+  var items = Array.prototype.slice.call(list.children).filter(function (e) { return e.className.indexOf('vx-car-dots') < 0; });
+  var n = items.length, ticking = false;
+  function paint() {
+    ticking = false;
+    var on = mq.matches && !reduce.matches && n > 1;
+    var max = list.scrollWidth - list.clientWidth;
+    var pitch = items[1].offsetLeft - items[0].offsetLeft;
+    // el último tramo no llega a alinear la última tarjeta: se reparte el recorrido real entre 0..n-1
+    var pos = max > 0 ? (list.scrollLeft / max) * (n - 1) : 0;
+    if (!on) pos = 0;
+    items.forEach(function (it, k) {
+      var d = on ? k - pos : 0, a = on ? Math.max(0, 1 - Math.abs(d)) : 1;
+      it.style.setProperty('--d', d.toFixed(3));
+      it.style.setProperty('--a', a.toFixed(3));
+    });
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  list.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  paint();
+};
+
 document.addEventListener('DOMContentLoaded', function () {
+  window.vxFx('.vx-metodo-list', 600);
+  window.vxFx('.vx-aut__grid', 900);
   window.vxPeek('.vx-metodo-list', 'vx-car-dots--metodo', 600);
   window.vxCarousel('.vx-aut__grid', 'vx-car-dots--ing');
 });
