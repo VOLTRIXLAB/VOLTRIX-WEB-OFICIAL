@@ -1,9 +1,11 @@
 <section class="vx-cuesta section--dark page-width">
   <div class="vx-cuesta__wrap">
     <div class="vx-cuesta__costes" aria-hidden="true">
-      <div class="vx-cuesta__coste vx-reveal" data-vx-delay="1"><span>Lo que se va</span><strong>Rendimiento</strong><em>justo cuando más lo necesitas</em></div>
-      <div class="vx-cuesta__coste vx-reveal" data-vx-delay="2"><span>Lo que se va</span><strong>Eficacia</strong><em>en el trabajo y en el entreno</em></div>
-      <div class="vx-cuesta__coste vx-reveal" data-vx-delay="3"><span>Lo que se va</span><strong>Resultados</strong><em>los de hoy y los de mañana</em></div>
+      <div class="vx-cuesta__coste vx-reveal" data-vx-delay="1"><span>Primero se va</span><strong>Rendimiento</strong><em>justo cuando más lo necesitas</em></div>
+      <div class="vx-cuesta__flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m6 14 6 6 6-6"/></svg></div>
+      <div class="vx-cuesta__coste vx-reveal" data-vx-delay="2"><span>Por eso cae</span><strong>Eficacia</strong><em>en el trabajo y en el entreno</em></div>
+      <div class="vx-cuesta__flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m6 14 6 6 6-6"/></svg></div>
+      <div class="vx-cuesta__coste vx-cuesta__coste--fin vx-reveal" data-vx-delay="3"><span>Y por eso se van</span><strong>Resultados</strong><em>los de hoy y los de mañana</em></div>
     </div>
     <div class="vx-cuesta__texto">
       <p class="vx-eyebrow text-volt">Lo que te cuesta</p>
@@ -22,6 +24,13 @@
   .vx-cuesta__coste span { display: block; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 6px; }
   .vx-cuesta__coste strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; color: var(--color-volt); }
   .vx-cuesta__coste em { display: block; font-style: normal; font-size: 14px; color: rgba(255,255,255,.6); margin-top: 4px; }
+  .vx-cuesta__costes { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .vx-cuesta__coste { padding: 18px 24px; }
+  .vx-cuesta__coste--fin { border-color: rgba(200,241,53,.45); background: linear-gradient(180deg, rgba(200,241,53,.07), rgba(255,255,255,.02)); box-shadow: 0 0 30px -12px rgba(200,241,53,.35); }
+  .vx-cuesta__flecha { display: flex; justify-content: center; align-items: center; height: 40px; color: var(--color-volt); position: relative; }
+  .vx-cuesta__flecha::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(200,241,53,.0), rgba(200,241,53,.45), rgba(200,241,53,.0)); }
+  .vx-cuesta__flecha svg { position: relative; width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: #0A0A1A; border: 1px solid rgba(200,241,53,.45); box-sizing: border-box; }
+  @media (max-width: 749px) { .vx-cuesta__coste { padding: 14px 20px; } .vx-cuesta__coste strong { font-size: 30px; } .vx-cuesta__flecha { height: 32px; } }
   .vx-cuesta__texto h2 { font-size: clamp(28px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -.4px; margin-bottom: 20px; color: var(--color-white); }
   .vx-cuesta__texto h2 em { font-style: italic; color: var(--color-volt); }
   .vx-cuesta__texto p { font-size: 16px; line-height: 1.72; color: rgba(255,255,255,.72); margin-bottom: 16px; max-width: 540px; }
