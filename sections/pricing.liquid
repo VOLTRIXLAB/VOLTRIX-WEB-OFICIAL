@@ -124,6 +124,7 @@
                 <span class="vx-mode__name">Suscríbete y ahorra <em>Recomendado</em> <em class="vx-mode__extra" data-vx-extra hidden></em></span>
                 <span class="vx-mode__price"><s data-vx-sub-compare></s> <b data-vx-sub-price></b></span>
               </span>
+              <span class="vx-mode__day" data-vx-sub-day></span>
               <span class="vx-mode__detail">
                 <span>✓ Entrega automática <b data-vx-freq></b></span>
                 <span>✓ Pausa, salta o cancela cuando quieras</span>
@@ -136,6 +137,7 @@
                 <span class="vx-mode__name">Compra única <em class="vx-mode__extra" data-vx-once-tag hidden></em></span>
                 <span class="vx-mode__price"><s data-vx-once-compare></s> <b data-vx-once-price></b></span>
               </span>
+              <span class="vx-mode__day" data-vx-once-day></span>
             </label>
           </div>
 
@@ -327,6 +329,9 @@
   .vx-mode__price { font-size: 17px; color: var(--color-white); }
   .vx-mode__price s { font-size: 12px; color: rgba(255,255,255,.35); margin-right: 4px; }
   .vx-mode__price b { font-weight: 900; }
+  .vx-mode__day { display: block; margin: 4px 0 0 26px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.7); }
+  .vx-mode__day:empty { display: none; }
+  .vx-mode__opt.is-on[data-vx-mode-opt="sub"] .vx-mode__day { color: var(--color-volt); }
   .vx-mode__opt.is-on[data-vx-mode-opt="sub"] .vx-mode__price b { color: var(--color-volt); }
   .vx-mode__name em.vx-mode__extra { background: var(--color-volt); color: var(--color-ink); }
   .vx-mode__extra[hidden] { display: none; }
@@ -489,9 +494,11 @@
       q('[data-vx-sub-price]').textContent = fmt(sT);
       q('[data-vx-sub-compare]').textContent = fmt(full);
       q('[data-vx-freq]').textContent = n === 1 ? 'cada mes' : 'cada ' + n + ' meses';
+      q('[data-vx-sub-day]').textContent = fmt(sT / (30 * n)) + ' al día';
     } else {
       q('[data-vx-sub-price]').textContent = 'No disponible';
       q('[data-vx-sub-compare]').textContent = '';
+      q('[data-vx-sub-day]').textContent = '';
     }
     var extraEl = q('[data-vx-extra]');
     if (plans[n]) {
@@ -500,6 +507,7 @@
       extraEl.hidden = subPct <= 0;
     } else { extraEl.hidden = true; }
     q('[data-vx-once-price]').textContent = fmt(oT);
+    q('[data-vx-once-day]').textContent = fmt(oT / (30 * n)) + ' al día';
     var onceTag = q('[data-vx-once-tag]');
     var oncePct = Math.round((1 - oT / full) * 100);
     onceTag.textContent = oncePct + '% de descuento';
