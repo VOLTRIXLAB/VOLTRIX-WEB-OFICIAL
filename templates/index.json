@@ -18,12 +18,6 @@
     "autoridad": {
       "type": "autoridad"
     },
-    "why": {
-      "type": "why-voltrix"
-    },
-    "testimonials": {
-      "type": "testimonials"
-    },
     "pricing": {
       "type": "pricing"
     },
@@ -38,6 +32,10 @@
     },
     "cuesta": {
       "type": "cuesta-bajon"
+    },
+    "mecanismo": {
+      "type": "mecanismo-3pm",
+      "settings": {}
     }
   },
   "order": [
@@ -45,11 +43,10 @@
     "proof",
     "dolor",
     "cuesta",
+    "mecanismo",
     "hvco",
     "guia",
     "autoridad",
-    "why",
-    "testimonials",
     "pricing",
     "faq",
     "cierre"
