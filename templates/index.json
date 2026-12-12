@@ -9,9 +9,6 @@
     "dolor": {
       "type": "el-problema"
     },
-    "hvco": {
-      "type": "hvco"
-    },
     "guia": {
       "type": "guia"
     },
@@ -43,10 +40,9 @@
     "proof",
     "dolor",
     "cuesta",
-    "mecanismo",
-    "hvco",
-    "guia",
     "autoridad",
+    "mecanismo",
+    "guia",
     "pricing",
     "faq",
     "cierre"

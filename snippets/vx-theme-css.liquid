@@ -124,3 +124,37 @@ body.vx-portal { background: var(--color-ink); }
 }
 @media (max-width: 749px) { .vx-portal #MainContent { padding: 36px 16px 72px; } }
 </style>
+
+<style>
+/* ═══ Capa de diseño: ritmo, legibilidad y separadores (home) ═══ */
+section.vx-dolor, section.vx-cuesta, section.vx-aut, section.vx-mec, section.vx-guia, section.vx-prod, section.vx-faq { padding-top: 104px; padding-bottom: 104px; position: relative; }
+section.vx-dolor::before, section.vx-cuesta::before, section.vx-aut::before, section.vx-mec::before, section.vx-guia::before, section.vx-prod::before, section.vx-faq::before {
+  content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,241,53,.28) 50%, transparent); pointer-events: none;
+}
+/* títulos con la misma escala y el mismo aire */
+section.vx-dolor h2, section.vx-aut h2, section.vx-metodo h2, section.vx-mec h2, section.vx-faq h2, section.vx-cuesta__texto h2 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -.5px; }
+.section--dark .vx-eyebrow { font-size: 11px; letter-spacing: 2.4px; margin-bottom: 14px; }
+/* textos secundarios legibles (contraste suficiente sobre #0A0A1A) */
+.section--dark .vx-dolor__sub, .section--dark .vx-aut__sub, .section--dark .vx-metodo__sub { color: rgba(255,255,255,.74); font-size: 17px; line-height: 1.7; }
+.section--dark .vx-metodo-item__body p { color: rgba(255,255,255,.74); font-size: 16px; line-height: 1.72; }
+.section--dark .vx-metodo-item__stat { color: rgba(255,255,255,.62); }
+.section--dark .vx-guia__instrucciones { color: rgba(255,255,255,.74); font-size: 16px; }
+.section--dark .vx-tl__desc { color: rgba(255,255,255,.62); font-size: 14px; }
+.section--dark .vx-bullet { color: rgba(255,255,255,.78); }
+.section--dark .vx-hero__meta, .section--dark .vx-price-unit, .section--dark .vx-garantia, .section--dark .vx-sel__title, .section--dark .vx-pack__d { color: rgba(255,255,255,.6); }
+.section--dark .vx-proof__item, .vx-proof .vx-proof__item { color: rgba(255,255,255,.7); }
+.section--dark .vx-cuesta__texto p { color: rgba(255,255,255,.78); }
+/* escritorio: los 4 complejos en cuadrícula 2×2 (menos scroll, más limpio) */
+@media (min-width: 901px) {
+  .vx-aut .vx-metodo-list { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 72px; }
+  .vx-aut .vx-metodo-item { margin-bottom: 0; }
+  .vx-aut .vx-metodo-item__connector { display: none; }
+  .vx-aut .vx-metodo { margin-bottom: 0; }
+}
+@media (max-width: 749px) {
+  section.vx-dolor, section.vx-cuesta, section.vx-aut, section.vx-mec, section.vx-guia, section.vx-prod, section.vx-faq { padding-top: 72px; padding-bottom: 72px; }
+  section.vx-dolor::before, section.vx-cuesta::before, section.vx-aut::before, section.vx-mec::before, section.vx-guia::before, section.vx-prod::before, section.vx-faq::before { left: 20px; right: 20px; }
+  .vx-metodo { margin-bottom: 0; }
+}
+</style>
