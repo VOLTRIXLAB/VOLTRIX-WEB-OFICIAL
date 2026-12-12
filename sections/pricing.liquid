@@ -4,6 +4,11 @@
   <p class="vx-eyebrow text-volt">El producto</p>
   <h2 class="font-display">Voltrix Daily<br>Performance Formula</h2>
 
+  <div class="vx-cafe-lite">
+    <p class="vx-cafe-lite__t">Lo que cuesta tu café de las 9. <em>Con mucho más impacto en tu día.</em></p>
+    <p class="vx-cafe-lite__d"><strong>49,99€ al mes.</strong> Por separado serían más de 60€ al mes y cuatro botes que olvidarías tomar.</p>
+  </div>
+
   <div class="vx-prod__layout">
     <div class="vx-prod__visual">
       {% if vx_product and vx_product.images.size > 0 %}
@@ -185,6 +190,11 @@
 <style>
   .vx-prod { padding: 88px 24px; }
   .vx-prod h2 { font-size: clamp(28px, 3.8vw, 48px); line-height: 1.1; letter-spacing: -.4px; margin-bottom: 32px; }
+  .vx-cafe-lite { border-left: 2px solid var(--color-volt); padding: 2px 0 2px 16px; margin: 0 0 36px; max-width: 640px; }
+  .vx-cafe-lite__t { font-family: var(--font-display); font-size: clamp(18px, 4.6vw, 22px); line-height: 1.3; color: var(--color-white); margin: 0 0 6px; }
+  .vx-cafe-lite__t em { font-style: italic; color: rgba(255,255,255,.62); }
+  .vx-cafe-lite__d { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.7); margin: 0; }
+  .vx-cafe-lite__d strong { color: var(--color-white); font-weight: 800; }
   .vx-cafe { position: relative; overflow: hidden; isolation: isolate; border-radius: 22px; padding: 30px 28px 28px; margin-bottom: 56px;
     border: 1px solid transparent;
     background: linear-gradient(160deg, #181838 0%, #0E0E26 60%) padding-box, linear-gradient(135deg, rgba(200,241,53,.85), rgba(37,99,235,.55) 55%, rgba(200,241,53,.15)) border-box;
