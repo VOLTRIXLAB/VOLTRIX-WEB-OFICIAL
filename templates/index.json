@@ -33,6 +33,10 @@
     "mecanismo": {
       "type": "mecanismo-3pm",
       "settings": {}
+    },
+    "notaras": {
+      "type": "que-notaras",
+      "settings": {}
     }
   },
   "order": [
@@ -42,6 +46,7 @@
     "cuesta",
     "autoridad",
     "mecanismo",
+    "notaras",
     "guia",
     "pricing",
     "faq",

@@ -1,0 +1,59 @@
+<section class="vx-nota section--dark page-width" id="notaras">
+  <div class="vx-nota__wrap">
+    <p class="vx-eyebrow text-volt">Qué notarás</p>
+    <h2 class="font-display vx-reveal">Lo que notarás<br><em>en tu día a día.</em></h2>
+    <p class="vx-nota__sub vx-reveal" data-vx-delay="1">Una toma por la mañana y un día que se sostiene de principio a fin.</p>
+    <ol class="vx-nota__lista">
+      <li class="vx-nota__item vx-reveal" data-vx-delay="1">
+        <span class="vx-nota__hora">Mañana</span>
+        <h3>Un hábito en vez de cuatro botes</h3>
+        <p>Una cucharada en agua fría y listo. Sin decidir qué tomar ni cuándo, y sin botes que se quedan en el armario.</p>
+      </li>
+      <li class="vx-nota__item vx-reveal" data-vx-delay="2">
+        <span class="vx-nota__hora">Media mañana</span>
+        <h3>Alerta y concentrado</h3>
+        <p>100 mg de cafeína, acompañada de L-teanina en ratio 2:1. La cafeína contribuye a mantener el estado de alerta y la concentración.</p>
+      </li>
+      <li class="vx-nota__item vx-reveal" data-vx-delay="3">
+        <span class="vx-nota__hora">A las 3</span>
+        <h3>Llegas con más margen</h3>
+        <p>Sodio, potasio y magnesio para que el agua que bebes cuente. El magnesio contribuye a reducir el cansancio y la fatiga.</p>
+      </li>
+      <li class="vx-nota__item vx-reveal" data-vx-delay="4">
+        <span class="vx-nota__hora">En el entreno</span>
+        <h3>Rindes cuando toca apretar</h3>
+        <p>3.000 mg de creatina monohidrato al día. La creatina mejora el rendimiento físico en ejercicios de alta intensidad y corta duración.</p>
+      </li>
+      <li class="vx-nota__item vx-reveal" data-vx-delay="5">
+        <span class="vx-nota__hora">Por la noche</span>
+        <h3>Llegas a casa con paciencia</h3>
+        <p>Un día mejor sostenido deja algo de margen para ti y para quien te espera.</p>
+      </li>
+    </ol>
+    <p class="vx-nota__nota vx-reveal">No es un chute. Lo notas con constancia, tomándolo cada día. Complemento alimenticio: no sustituye una dieta variada y equilibrada ni un estilo de vida saludable.</p>
+  </div>
+</section>
+<style>
+  .vx-nota { padding: 88px 24px; }
+  .vx-nota__wrap { max-width: 1100px; margin: 0 auto; }
+  .vx-nota h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1.06; letter-spacing: -.5px; margin-bottom: 14px; color: var(--color-white); }
+  .vx-nota h2 em { font-style: italic; color: var(--color-volt); }
+  .vx-nota__sub { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.74); max-width: 560px; margin-bottom: 40px; }
+  .vx-nota__lista { list-style: none; margin: 0 0 28px; padding: 0 0 0 26px; position: relative; display: grid; gap: 14px; }
+  .vx-nota__lista::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(180deg, rgba(200,241,53,.0), rgba(200,241,53,.5) 12%, rgba(200,241,53,.5) 88%, rgba(200,241,53,.0)); }
+  .vx-nota__item { position: relative; background: rgba(255,255,255,.02); border: 1px solid #1E1E38; border-radius: 18px; padding: 20px 22px; }
+  .vx-nota__item::before { content: ""; position: absolute; left: -26px; top: 26px; width: 13px; height: 13px; border-radius: 50%; background: #0A0A1A; border: 2px solid var(--color-volt); box-sizing: border-box; box-shadow: 0 0 12px rgba(200,241,53,.4); }
+  .vx-nota__hora { display: block; font-size: 11px; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; color: var(--color-volt); margin-bottom: 6px; }
+  .vx-nota__item h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; color: var(--color-white); margin: 0 0 8px; }
+  .vx-nota__item p { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.72); margin: 0; max-width: 62ch; }
+  .vx-nota__nota { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,.55); max-width: 640px; }
+  @media (min-width: 900px) {
+    .vx-nota__lista { grid-template-columns: 1fr 1fr; padding-left: 0; gap: 16px; }
+    .vx-nota__lista::before, .vx-nota__item::before { display: none; }
+    .vx-nota__item:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 749px) { .vx-nota { padding: 64px 24px; } .vx-nota__item { padding: 16px 18px; } .vx-nota__item p { font-size: 14.5px; } }
+</style>
+{% schema %}
+{ "name": "Qué notarás", "settings": [] }
+{% endschema %}
